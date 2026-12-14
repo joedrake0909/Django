@@ -19,7 +19,7 @@
     </form>
 
     <h2>Consumed Food</h2>
-    <table>
+    <table id="table">
         <thead>
             <tr>
                 <th>Food Item</th>
@@ -40,9 +40,41 @@
                     <td>{{item.food_consumed.calories}}</td>
                 </tr>
             {% endfor %}
+
+                <tr>
+                    <td>Total</td>
+                    <td id="totalCarbs">0</td>
+                    <td id="totalProtein">0</td>
+                    <td id="totalFats">0</td>
+                    <td id="totalCalories">0</td>
+                </tr>
+
         </tbody>
     </table>
 
 
 </body>
+
+<script>
+    let table = document.getElementById("table");
+    let carbs=0, protein=0, fats=0, calories=0;
+
+    for(let i=1; i<table.rows.length; i++) {
+        carbs += parseFloat(table.rows[i].cells[1].innerText);
+        protein += parseFloat(table.rows[i].cells[2].innerText);
+        fats += parseFloat(table.rows[i].cells[3].innerText);
+        calories += parseFloat(table.rows[i].cells[4].innerText);
+    }
+    console.log(carbs);
+    console.log(protein);
+    console.log(fats);
+    console.log(calories);
+
+    document.getElementById("totalCarbs").innerHTML = Math.trunc(carbs);
+    document.getElementById("totalProtein").innerHTML = Math.trunc(protein);
+    document.getElementById("totalFats").innerHTML = Math.trunc(fats);
+    document.getElementById("totalCalories").innerHTML = Math.trunc(calories);
+
+</script>
+
 </html>
