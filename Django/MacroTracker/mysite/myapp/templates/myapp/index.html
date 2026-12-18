@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Document</title>
 </head>
 <body>
@@ -17,6 +18,13 @@
         </select>
         <button type="submit">Add</button>
     </form>
+
+    <h3>Total Calories</h3>
+    <div class="w-full bg-gray-300 rounded-full h-6 mt-2">
+        <div id="calories-progress" class="bg-green-500 h-6 w-[70%] rounded-full">
+
+        </div>
+    </div>
 
     <h2>Consumed Food</h2>
     <table id="table">
@@ -74,6 +82,11 @@
     document.getElementById("totalProtein").innerHTML = Math.trunc(protein);
     document.getElementById("totalFats").innerHTML = Math.trunc(fats);
     document.getElementById("totalCalories").innerHTML = Math.trunc(calories);
+
+    // Progress Bar
+    let caloriePercent = (calories /2000) * 100;
+    console.log(caloriePercent);
+    document.getElementById("calories-progress").setAttribute("class", "bg-green-500 h-6 w-[" + caloriePercent + "%] rounded-full")
 
 </script>
 
